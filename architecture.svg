@@ -1,0 +1,237 @@
+<svg viewBox="0 0 1100 720" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1e3a5f"/>
+      <stop offset="100%" style="stop-color:#0f2540"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1d4ed8;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:0.9"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#065f46;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#047857;stop-opacity:0.9"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#5b21b6;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#6d28d9;stop-opacity:0.9"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#991b1b;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#b91c1c;stop-opacity:0.9"/>
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0f1a"/>
+      <stop offset="100%" style="stop-color:#111827"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#38bdf8" opacity="0.8"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#34d399" opacity="0.8"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#f59e0b" opacity="0.8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="720" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="1100" height="56" fill="url(#headerGrad)"/>
+  <text x="30" y="34" fill="#38bdf8" font-size="20" font-weight="700" letter-spacing="-0.5">Aarogya — Healthcare Voice AI Agent · Architecture</text>
+  <text x="860" y="34" fill="#64748b" font-size="12">Real-time · Multilingual · &lt;450ms</text>
+
+  <!-- ── Client Layer ── -->
+  <rect x="20" y="76" width="200" height="180" rx="10" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
+  <text x="30" y="96" fill="#60a5fa" font-size="11" font-weight="700" text-transform="uppercase">CLIENT</text>
+  
+  <rect x="35" y="104" width="170" height="48" rx="8" fill="url(#blueGrad)" opacity="0.85"/>
+  <text x="120" y="124" fill="white" font-size="12" font-weight="600" text-anchor="middle">Browser / App</text>
+  <text x="120" y="140" fill="#bfdbfe" font-size="10" text-anchor="middle">React + WebAudio API</text>
+
+  <rect x="35" y="162" width="80" height="36" rx="6" fill="#1e3a5f"/>
+  <text x="75" y="178" fill="#93c5fd" font-size="10" font-weight="600" text-anchor="middle">Mic (PCM)</text>
+  <text x="75" y="191" fill="#64748b" font-size="9" text-anchor="middle">VAD + Barge-in</text>
+
+  <rect x="125" y="162" width="80" height="36" rx="6" fill="#1e3a5f"/>
+  <text x="165" y="178" fill="#93c5fd" font-size="10" font-weight="600" text-anchor="middle">Speaker</text>
+  <text x="165" y="191" fill="#64748b" font-size="9" text-anchor="middle">MP3 Streaming</text>
+
+  <rect x="35" y="208" width="170" height="36" rx="6" fill="#1e3a5f"/>
+  <text x="120" y="224" fill="#60a5fa" font-size="10" font-weight="600" text-anchor="middle">useVoiceStream Hook</text>
+  <text x="120" y="237" fill="#64748b" font-size="9" text-anchor="middle">WS client · base64 PCM transport</text>
+
+  <!-- ── Gateway ── -->
+  <rect x="260" y="76" width="140" height="180" rx="10" fill="none" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
+  <text x="270" y="96" fill="#22d3ee" font-size="11" font-weight="700">GATEWAY</text>
+
+  <rect x="275" y="104" width="110" height="44" rx="8" fill="#083344" stroke="#22d3ee" stroke-width="1" opacity="0.9"/>
+  <text x="330" y="124" fill="#22d3ee" font-size="11" font-weight="700" text-anchor="middle">Nginx</text>
+  <text x="330" y="138" fill="#67e8f9" font-size="9" text-anchor="middle">WS upgrade · SSL</text>
+
+  <rect x="275" y="158" width="110" height="44" rx="8" fill="#083344" stroke="#22d3ee" stroke-width="1" opacity="0.9"/>
+  <text x="330" y="178" fill="#22d3ee" font-size="11" font-weight="700" text-anchor="middle">FastAPI</text>
+  <text x="330" y="192" fill="#67e8f9" font-size="9" text-anchor="middle">Async · Uvicorn</text>
+
+  <rect x="275" y="212" width="110" height="36" rx="6" fill="#083344" stroke="#22d3ee" stroke-width="1" opacity="0.7"/>
+  <text x="330" y="230" fill="#67e8f9" font-size="9" text-anchor="middle">REST /api/*</text>
+  <text x="330" y="242" fill="#64748b" font-size="9" text-anchor="middle">Appointments · Campaigns</text>
+
+  <!-- ── Voice Pipeline ── -->
+  <rect x="440" y="76" width="280" height="260" rx="10" fill="none" stroke="#065f46" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
+  <text x="450" y="96" fill="#34d399" font-size="11" font-weight="700">VOICE PIPELINE</text>
+
+  <rect x="455" y="104" width="110" height="48" rx="8" fill="url(#greenGrad)" opacity="0.85"/>
+  <text x="510" y="124" fill="white" font-size="11" font-weight="700" text-anchor="middle">STT</text>
+  <text x="510" y="138" fill="#a7f3d0" font-size="10" text-anchor="middle">Deepgram Nova-2</text>
+  <text x="510" y="149" fill="#6ee7b7" font-size="9" text-anchor="middle">~80ms</text>
+
+  <rect x="595" y="104" width="110" height="48" rx="8" fill="url(#greenGrad)" opacity="0.85"/>
+  <text x="650" y="124" fill="white" font-size="11" font-weight="700" text-anchor="middle">TTS</text>
+  <text x="650" y="138" fill="#a7f3d0" font-size="10" text-anchor="middle">ElevenLabs v2</text>
+  <text x="650" y="149" fill="#6ee7b7" font-size="9" text-anchor="middle">~140ms first chunk</text>
+
+  <rect x="455" y="166" width="250" height="52" rx="8" fill="#052e16" stroke="#34d399" stroke-width="1" opacity="0.9"/>
+  <text x="580" y="187" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">LLM Agent</text>
+  <text x="580" y="201" fill="#a7f3d0" font-size="10" text-anchor="middle">Claude claude-opus-4-5 · Tool-calling loop</text>
+  <text x="580" y="213" fill="#6ee7b7" font-size="9" text-anchor="middle">~180ms (no tools) · ~330ms (with tools)</text>
+
+  <rect x="455" y="232" width="115" height="36" rx="6" fill="#052e16" stroke="#059669" stroke-width="1"/>
+  <text x="512" y="249" fill="#6ee7b7" font-size="9" font-weight="600" text-anchor="middle">Language Detector</text>
+  <text x="512" y="261" fill="#64748b" font-size="8" text-anchor="middle">lingua · langdetect · Unicode</text>
+
+  <rect x="580" y="232" width="125" height="36" rx="6" fill="#052e16" stroke="#059669" stroke-width="1"/>
+  <text x="642" y="249" fill="#6ee7b7" font-size="9" font-weight="600" text-anchor="middle">Barge-in Detector</text>
+  <text x="642" y="261" fill="#64748b" font-size="8" text-anchor="middle">RMS VAD · cancel TTS</text>
+
+  <rect x="455" y="280" width="250" height="36" rx="6" fill="#052e16" stroke="#059669" stroke-width="1"/>
+  <text x="580" y="298" fill="#6ee7b7" font-size="9" font-weight="600" text-anchor="middle">Latency Logger</text>
+  <text x="580" y="310" fill="#64748b" font-size="8" text-anchor="middle">perf_counter per stage → Redis → WS push</text>
+
+  <!-- ── Agent Tools ── -->
+  <rect x="440" y="354" width="280" height="200" rx="10" fill="none" stroke="#5b21b6" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
+  <text x="450" y="374" fill="#a78bfa" font-size="11" font-weight="700">AGENT TOOLS</text>
+
+  <rect x="455" y="382" width="115" height="36" rx="6" fill="#2d1b69" stroke="#7c3aed" stroke-width="1"/>
+  <text x="512" y="397" fill="#c4b5fd" font-size="9" font-weight="600" text-anchor="middle">check_slots</text>
+  <text x="512" y="410" fill="#64748b" font-size="8" text-anchor="middle">future · conflict check</text>
+
+  <rect x="580" y="382" width="125" height="36" rx="6" fill="#2d1b69" stroke="#7c3aed" stroke-width="1"/>
+  <text x="642" y="397" fill="#c4b5fd" font-size="9" font-weight="600" text-anchor="middle">book_appointment</text>
+  <text x="642" y="410" fill="#64748b" font-size="8" text-anchor="middle">conflict → alternatives</text>
+
+  <rect x="455" y="428" width="115" height="36" rx="6" fill="#2d1b69" stroke="#7c3aed" stroke-width="1"/>
+  <text x="512" y="443" fill="#c4b5fd" font-size="9" font-weight="600" text-anchor="middle">reschedule</text>
+  <text x="512" y="456" fill="#64748b" font-size="8" text-anchor="middle">validate new slot</text>
+
+  <rect x="580" y="428" width="125" height="36" rx="6" fill="#2d1b69" stroke="#7c3aed" stroke-width="1"/>
+  <text x="642" y="443" fill="#c4b5fd" font-size="9" font-weight="600" text-anchor="middle">cancel_appointment</text>
+  <text x="642" y="456" fill="#64748b" font-size="8" text-anchor="middle">status update</text>
+
+  <rect x="455" y="474" width="115" height="36" rx="6" fill="#2d1b69" stroke="#7c3aed" stroke-width="1"/>
+  <text x="512" y="489" fill="#c4b5fd" font-size="9" font-weight="600" text-anchor="middle">lookup_patient</text>
+  <text x="512" y="502" fill="#64748b" font-size="8" text-anchor="middle">by phone / name</text>
+
+  <rect x="580" y="474" width="125" height="36" rx="6" fill="#2d1b69" stroke="#7c3aed" stroke-width="1"/>
+  <text x="642" y="489" fill="#c4b5fd" font-size="9" font-weight="600" text-anchor="middle">register_patient</text>
+  <text x="642" y="502" fill="#64748b" font-size="8" text-anchor="middle">create new profile</text>
+
+  <rect x="455" y="520" width="250" height="24" rx="5" fill="#1a0533" stroke="#6d28d9" stroke-width="1"/>
+  <text x="580" y="536" fill="#8b5cf6" font-size="9" text-anchor="middle">get_patient_appointments · Conflict Resolver</text>
+
+  <!-- ── Memory Layer ── -->
+  <rect x="760" y="76" width="200" height="260" rx="10" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
+  <text x="770" y="96" fill="#fbbf24" font-size="11" font-weight="700">MEMORY</text>
+
+  <rect x="775" y="104" width="170" height="70" rx="8" fill="#1c1002" stroke="#d97706" stroke-width="1.5" opacity="0.9"/>
+  <text x="860" y="124" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">Redis</text>
+  <text x="860" y="139" fill="#fcd34d" font-size="9" text-anchor="middle">session:{id}  TTL 1h</text>
+  <text x="860" y="152" fill="#fcd34d" font-size="9" text-anchor="middle">user:{id}  TTL 30d</text>
+  <text x="860" y="164" fill="#fcd34d" font-size="9" text-anchor="middle">latency:{id} · campaign:{id}</text>
+
+  <rect x="775" y="184" width="170" height="60" rx="8" fill="#1c1002" stroke="#d97706" stroke-width="1" opacity="0.7"/>
+  <text x="860" y="204" fill="#fbbf24" font-size="11" font-weight="600" text-anchor="middle">Session Memory</text>
+  <text x="860" y="218" fill="#d97706" font-size="9" text-anchor="middle">turns · language · pending_action</text>
+  <text x="860" y="230" fill="#64748b" font-size="9" text-anchor="middle">in-prompt (last 20 turns)</text>
+
+  <rect x="775" y="254" width="170" height="60" rx="8" fill="#1c1002" stroke="#d97706" stroke-width="1" opacity="0.7"/>
+  <text x="860" y="274" fill="#fbbf24" font-size="11" font-weight="600" text-anchor="middle">User Memory</text>
+  <text x="860" y="288" fill="#d97706" font-size="9" text-anchor="middle">language · doctor pref · history</text>
+  <text x="860" y="300" fill="#64748b" font-size="9" text-anchor="middle">injected into system prompt</text>
+
+  <!-- ── Persistence ── -->
+  <rect x="760" y="354" width="200" height="130" rx="10" fill="none" stroke="#065f46" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
+  <text x="770" y="374" fill="#34d399" font-size="11" font-weight="700">PERSISTENCE</text>
+
+  <rect x="775" y="382" width="170" height="90" rx="8" fill="#052e16" stroke="#059669" stroke-width="1.5" opacity="0.9"/>
+  <text x="860" y="402" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">PostgreSQL</text>
+  <text x="860" y="418" fill="#a7f3d0" font-size="9" text-anchor="middle">patients · doctors · appointments</text>
+  <text x="860" y="432" fill="#a7f3d0" font-size="9" text-anchor="middle">call_logs · campaigns</text>
+  <text x="860" y="446" fill="#64748b" font-size="9" text-anchor="middle">SQLAlchemy async + asyncpg</text>
+  <text x="860" y="458" fill="#64748b" font-size="9" text-anchor="middle">Alembic migrations</text>
+
+  <!-- ── Campaign / Workers ── -->
+  <rect x="760" y="500" width="200" height="160" rx="10" fill="none" stroke="#991b1b" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
+  <text x="770" y="520" fill="#fca5a5" font-size="11" font-weight="700">OUTBOUND</text>
+
+  <rect x="775" y="528" width="170" height="50" rx="8" fill="url(#redGrad)" opacity="0.85"/>
+  <text x="860" y="548" fill="white" font-size="11" font-weight="700" text-anchor="middle">Celery Worker</text>
+  <text x="860" y="562" fill="#fecaca" font-size="9" text-anchor="middle">campaign_worker · beat scheduler</text>
+
+  <rect x="775" y="588" width="170" height="40" rx="8" fill="#1f0505" stroke="#dc2626" stroke-width="1" opacity="0.9"/>
+  <text x="860" y="605" fill="#fca5a5" font-size="10" font-weight="600" text-anchor="middle">Twilio SDK</text>
+  <text x="860" y="618" fill="#64748b" font-size="9" text-anchor="middle">Outbound call initiation</text>
+
+  <rect x="775" y="638" width="170" height="16" rx="4" fill="#1f0505" stroke="#dc2626" stroke-width="1" opacity="0.7"/>
+  <text x="860" y="650" fill="#fca5a5" font-size="9" text-anchor="middle">Campaign Service → Redis stats</text>
+
+  <!-- ── Arrows ── -->
+  <!-- Browser → Nginx -->
+  <line x1="220" y1="170" x2="260" y2="170" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.8"/>
+  <text x="238" y="164" fill="#38bdf8" font-size="8" text-anchor="middle">WS</text>
+
+  <!-- Nginx → FastAPI -->
+  <line x1="330" y1="202" x2="330" y2="158" stroke="#22d3ee" stroke-width="1.2" marker-end="url(#arrow)" opacity="0.6"/>
+
+  <!-- FastAPI → STT -->
+  <line x1="400" y1="170" x2="440" y2="140" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" opacity="0.8"/>
+  <text x="416" y="148" fill="#34d399" font-size="8">PCM</text>
+
+  <!-- STT → LLM Agent -->
+  <line x1="510" y1="152" x2="510" y2="166" stroke="#34d399" stroke-width="1.2" marker-end="url(#arrowGreen)" opacity="0.7"/>
+
+  <!-- LLM Agent → TTS -->
+  <line x1="650" y1="166" x2="650" y2="152" stroke="#34d399" stroke-width="1.2" marker-end="url(#arrowGreen)" opacity="0.7"/>
+
+  <!-- TTS → Browser -->
+  <line x1="595" y1="128" x2="405" y2="175" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" opacity="0.8"/>
+  <text x="500" y="143" fill="#34d399" font-size="8">MP3</text>
+
+  <!-- LLM → Tools -->
+  <line x1="580" y1="218" x2="580" y2="354" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7" stroke-dasharray="4,2"/>
+  <text x="590" y="290" fill="#a78bfa" font-size="8">tool_use</text>
+
+  <!-- Agent → Memory -->
+  <line x1="720" y1="190" x2="760" y2="190" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7" stroke-dasharray="4,2"/>
+  <text x="738" y="184" fill="#fbbf24" font-size="8">R/W</text>
+
+  <!-- Tools → PostgreSQL -->
+  <line x1="720" y1="430" x2="760" y2="430" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" opacity="0.7" stroke-dasharray="4,2"/>
+  <text x="738" y="424" fill="#34d399" font-size="8">SQL</text>
+
+  <!-- Campaign → Twilio -->
+  <line x1="400" y1="580" x2="760" y2="580" stroke="#f87171" stroke-width="1.2" marker-end="url(#arrow)" opacity="0.6" stroke-dasharray="4,2"/>
+  <text x="580" y="572" fill="#f87171" font-size="8">Outbound call</text>
+
+  <!-- Latency flow -->
+  <text x="22" y="680" fill="#38bdf8" font-size="10" font-weight="700">LATENCY FLOW:</text>
+  <text x="22" y="695" fill="#64748b" font-size="9">Speech end → STT (~80ms) → LLM (~180ms) → TTS first chunk (~140ms) → Audio = ~400ms target</text>
+  <text x="22" y="710" fill="#64748b" font-size="9">All timings measured with perf_counter, stored in Redis, pushed via WebSocket to UI in real-time</text>
+
+  <!-- Language badge -->
+  <rect x="940" y="670" width="140" height="40" rx="8" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1"/>
+  <text x="1010" y="686" fill="#38bdf8" font-size="10" font-weight="700" text-anchor="middle">Languages</text>
+  <text x="1010" y="701" fill="#93c5fd" font-size="10" text-anchor="middle">🇬🇧 English · 🇮🇳 हिंदी · தமிழ்</text>
+</svg>
